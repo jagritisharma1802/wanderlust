@@ -2,9 +2,7 @@
 
 WanderLust is an Airbnb-style property listing platform where users can browse, create, update and delete property listings. It is built with **Node.js, Express.js, MongoDB (Mongoose) and EJS**, following the **MVC pattern** and **RESTful routing**.
 
-> 🔗 Live demo: `[add link if deployed]`
 
----
 
 ## ✨ Features
 
@@ -35,31 +33,6 @@ WanderLust is an Airbnb-style property listing platform where users can browse, 
 | Update | PUT | `/listings/:id` | Update a listing |
 | Destroy | DELETE | `/listings/:id` | Delete a listing |
 
-> `PUT` and `DELETE` are enabled from HTML forms using `method-override`. *(Remove this line if you did not use it.)*
-
-## 🗃️ Database Schema (Example)
-
-```js
-const listingSchema = new Schema({
-  title: { type: String, required: true },
-  description: String,
-  image: {
-    filename: { type: String, default: "listingimage" },
-    url: {
-      type: String,
-      default: "https://example.com/default-image.jpg",
-      set: (v) => (v === "" ? "https://example.com/default-image.jpg" : v),
-    },
-  },
-  price: Number,
-  location: String,
-  country: String,
-});
-```
-
-The `image` field is an **embedded document** with `filename` and `url`. The custom `set` function replaces an empty URL with a default image.
-
-> ✏️ *Replace this snippet with your actual schema.*
 
 ## 📁 Project Structure
 
@@ -71,39 +44,7 @@ WanderLust/
 ├── public/        # CSS, JS, static files
 ├── app.js         # Entry point
 └── package.json
-```
 
-> ✏️ *Adjust to match your real folder structure.*
-
-## 🚀 Getting Started
-
-**Prerequisites:** Node.js (v18+) and MongoDB (local or Atlas)
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
-
-# 2. Install dependencies
-npm install
-
-# 3. Make sure MongoDB is running, then start the app
-node app.js
-```
-
-Open **http://localhost:8080/listings** in your browser. *(Use your actual port.)*
-
-If you use environment variables, create a `.env` file:
-
-```
-MONGO_URL=your_mongodb_connection_string
-```
-
-## 📸 Screenshots
-
-| Index Page | Show Page |
-|---|---|
-| `![Index](screenshots/index.png)` | `![Show](screenshots/show.png)` |
 
 ## 🔮 Future Improvements
 
@@ -117,4 +58,3 @@ MONGO_URL=your_mongodb_connection_string
 
 **Jagriti Sharma**
 B.Tech Computer Science, Banasthali Vidyapith
-📧 jagritisharma1802@gmail.com | [LinkedIn](#) | [GitHub](#)
