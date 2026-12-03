@@ -34,25 +34,6 @@ WanderLust/
 ├── app.js         # Entry point
 └── package.json
 
-🗃️ Database Schema (Example)
-js
-const listingSchema = new Schema({
-  title: { type: String, required: true },
-  description: String,
-  image: {
-    filename: { type: String, default: "listingimage" },
-    url: {
-      type: String,
-      default: "https://example.com/default-image.jpg",
-      set: (v) => (v === "" ? "https://example.com/default-image.jpg" : v),
-    },
-  },
-  price: Number,
-  location: String,
-  country: String,
-});
-
-
 🔮 Future Improvements
   . User authentication and authorization
   . Reviews and ratings for listings
